@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>Practice 7</title>
+    <link rel="stylesheet" href=style.css>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <h1>Unidad 7</h1>
+    <p>Formulario con multiples ventanas</p>
+
+    <div class="container">
+        <div class="header">
+            <h1>Formulario de Registro de Salud</h1>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-step active" data-page="1">Datos Personales</div>
+            <div class="progress-step" data-page="2">Familiares</div>
+            <div class="progress-step" data-page="3">Condiciones de Salud</div>
+            <div class="progress-step" data-page="4">Internamientos</div>
+            <div class="progress-step" data-page="5">Resumen</div>
+        </div>
+        
+        <!-- Página 1: Datos Personales -->
+        <div class="form-page active" id="page-1">
+            <h2>Datos Personales</h2>
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="fechaNacimiento" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genero">Género</label>
+                    <select id="genero" required>
+                        <option value="">Seleccione</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                        <option value="prefiero-no-decir">Prefiero no decir</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="direccion">Dirección</label>
+                <input type="text" id="direccion" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <div></div> <!-- Espacio vacío para alinear botones -->
+                <button class="btn btn-primary" onclick="navigateTo(2)">Siguiente</button>
+            </div>
+        </div>
+        
+        <!-- Página 2: Familiares -->
+        <div class="form-page" id="page-2">
+            <h2>Familiares</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="familiarNombre">Nombre del Familiar</label>
+                    <input type="text" id="familiarNombre">
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentesco">Parentesco</label>
+                    <input type="text" id="parentesco">
+                </div>
+                
+                <div class="form-group">
+                    <label for="familiarEdad">Edad</label>
+                    <input type="number" id="familiarEdad" min="0" max="150">
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="agregarFamiliar()">Agregar Familiar</button>
+            
+            <div class="dynamic-list" id="listaFamiliares">
+                <!-- Los familiares se agregarán aquí dinámicamente -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="navigateTo(1)">Anterior</button>
+                <button class="btn btn-primary" onclick="navigateTo(3)">Siguiente</button>
+            </div>
+        </div>
+        
+        <!-- Página 3: Condiciones Pre-Existentes -->
+        <div class="form-page" id="page-3">
+            <h2>Condiciones Pre-Existentes de Salud</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="enfermedad">Enfermedad/Condición</label>
+                    <input type="text" id="enfermedad">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tiempoEnfermedad">Tiempo con la Enfermedad</label>
+                    <input type="text" id="tiempoEnfermedad" placeholder="Ej: 5 años">
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="agregarCondicion()">Agregar Condición</button>
+            
+            <div class="dynamic-list" id="listaCondiciones">
+                <!-- Las condiciones se agregarán aquí dinámicamente -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="navigateTo(2)">Anterior</button>
+                <button class="btn btn-primary" onclick="navigateTo(4)">Siguiente</button>
+            </div>
+        </div>
+        
+        <!-- Página 4: Internamientos Realizados -->
+        <div class="form-page" id="page-4">
+            <h2>Internamientos Realizados</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fechaInternamiento">Fecha</label>
+                    <input type="date" id="fechaInternamiento">
+                </div>
+                
+                <div class="form-group">
+                    <label for="centroMedico">Centro Médico</label>
+                    <input type="text" id="centroMedico">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="diagnostico">Diagnóstico</label>
+                <textarea id="diagnostico" rows="3"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" onclick="agregarInternamiento()">Agregar Internamiento</button>
+            
+            <div class="dynamic-list" id="listaInternamientos">
+                <!-- Los internamientos se agregarán aquí dinámicamente -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="navigateTo(3)">Anterior</button>
+                <button class="btn btn-primary" onclick="navigateTo(5)">Siguiente</button>
+            </div>
+        </div>
+        
+        <!-- Página 5: Resumen -->
+        <div class="form-page" id="page-5">
+            <h2>Resumen de Datos Registrados</h2>
+            
+            <div id="resumenDatos">
+                <!-- Los datos se mostrarán aquí -->
+            </div>
+            
+            <div id="alertas" class="hidden">
+                <!-- Alertas de éxito/error -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="navigateTo(4)">Anterior</button>
+                <div>
+                    <button class="btn btn-warning" onclick="editarFormulario()">Editar</button>
+                    <button class="btn btn-success" onclick="grabarFormulario()">Grabar</button>
+                </div>
+            </div>
+        </div>
+    </div>    
+</body>
+
+</html>
